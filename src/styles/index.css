@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-line;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-base text-ink-primary font-body antialiased;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-display;
+  }
+
+  ::selection {
+    background: #C8A04A;
+    color: #0A0A0A;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0A0A0A;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2A2A2A;
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C8A04A;
+  }
+
+  /* Focus visibility for accessibility */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #C8A04A;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-arcvil {
+    @apply max-w-content mx-auto px-6 md:px-10 lg:px-16;
+  }
+
+  .eyebrow {
+    @apply text-gold text-xs md:text-sm tracking-widest2 uppercase font-semibold;
+  }
+
+  .section-title {
+    @apply font-display text-3xl md:text-5xl lg:text-6xl font-medium leading-[1.1] text-ink-primary;
+  }
+
+  .section-sub {
+    @apply text-ink-secondary text-base md:text-lg leading-relaxed;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 bg-gold-gradient text-base font-semibold px-8 py-4 rounded-full transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] shadow-gold;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-ink-primary/25 text-ink-primary font-semibold px-8 py-4 rounded-full transition-all duration-300 hover:border-gold hover:text-gold;
+  }
+
+  .card-glass {
+    @apply bg-card/80 backdrop-blur-xl border border-white/[0.06] rounded-2xl;
+  }
+}
